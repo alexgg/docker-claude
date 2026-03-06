@@ -1,0 +1,14 @@
+volumes:
+  claude-data:
+
+services:
+  claude:
+    build:
+      context: ./claude
+    network_mode: host
+    init: true
+    restart: unless-stopped
+    environment:
+      - ANTHROPIC_API_KEY
+    volumes:
+      - 'claude-data:/data'
